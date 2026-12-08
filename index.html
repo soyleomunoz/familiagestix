@@ -138,9 +138,10 @@ section{position:relative}
 .hero-sub strong{color:var(--white);font-weight:500}
 .hero-sub .hn{font-family:var(--font-h);font-weight:700;letter-spacing:-.01em}.hero-sub .hn b{font-weight:700}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;color:var(--muted);font-size:.93rem}
-.hero-meta span{display:inline-flex;align-items:center;gap:8px}
-.hero-meta svg{width:18px;height:18px;color:var(--white);opacity:.8}
+.hero-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;color:var(--text);font-size:1.08rem}
+.hero-meta span{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.hero-meta svg{width:22px;height:22px;color:var(--white)}
+@media (max-width:480px){.hero-meta{font-size:1rem}.hero-meta span{width:100%;justify-content:center}}
 
 .stack{--shift:0px;display:grid;grid-template-columns:max-content minmax(0,1fr) auto;grid-auto-rows:1fr;gap:14px 0}
 .stack a{--x:0px;grid-column:1/-1;transform:translateX(var(--x));display:grid;grid-template-columns:subgrid;align-items:center;column-gap:0;position:relative;padding:22px 24px;border-radius:var(--r-lg);text-decoration:none;border:1px solid var(--line);background:rgba(18,24,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:translate .35s var(--ease),border-color .35s}
@@ -514,11 +515,6 @@ body.no-scroll{overflow:hidden}
         <a href="#empresas" class="btn btn-light">Conoce las empresas<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#contacto" class="btn btn-ghost" data-wa="familia"><svg aria-hidden="true"><use href="#i-wa"/></svg>Hablar con Leonardo</a>
       </div>
-      <div class="hero-meta">
-        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Base en Santiago</span>
-        <span><svg aria-hidden="true"><use href="#i-user"/></svg>Hablas directo con el dueño</span>
-        <span><svg aria-hidden="true"><use href="#i-layers"/></svg>3 rubros, 1 contacto</span>
-      </div>
     </div>
     <div>
       <div class="stack">
@@ -539,6 +535,11 @@ body.no-scroll{overflow:hidden}
         </a>
       </div>
       <p class="stack-note">Empresas hermanas creadas por Leonardo Muñoz</p>
+    </div>
+    <div class="hero-meta">
+        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Base en Santiago</span>
+        <span><svg aria-hidden="true"><use href="#i-user"/></svg>Hablas directo con el dueño</span>
+        <span><svg aria-hidden="true"><use href="#i-layers"/></svg>3 rubros, 1 contacto</span>
     </div>
   </div>
 </section>
