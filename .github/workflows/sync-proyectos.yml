@@ -1,0 +1,54 @@
+# Mantiene al día la sección "Proyectos y clientes" con lo publicado en las webs
+# de GestixPro (portafolio), GestixGo (lista clientes-gestixgo) y GestixHome (PROPIEDADES).
+# Corre cada hora; también se puede lanzar a mano desde la pestaña Actions.
+name: Sincronizar proyectos y clientes
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-proyectos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Pillow
+        run: pip install --quiet pillow
+
+      - name: Leer las webs de las empresas y regenerar la sección
+        run: python3 tools/sync_proyectos.py
+
+      - name: Publicar si hubo cambios
+        id: pub
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard img/proyectos)" ]; then
+            echo "Sin cambios."; echo "cambio=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html llms.txt sitemap.xml img/proyectos
+          git commit -m "Proyectos y clientes: sincronizado desde las webs de la familia Gestix"
+          git push
+          echo "cambio=si" >> "$GITHUB_OUTPUT"
+
+      - name: Avisar a buscadores (IndexNow)
+        if: steps.pub.outputs.cambio == 'si'
+        continue-on-error: true
+        run: |
+          sleep 120
+          python3 tools/indexnow.py --desde HEAD~1

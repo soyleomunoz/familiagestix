@@ -11,14 +11,16 @@
 - Leonardo Muñoz, fundador de las tres empresas. Instagram: https://www.instagram.com/soyleomunoz/
 
 ## Clientes de GestixPro (sitios web)
+<!-- AUTO:llms · inicio -->
 - Rubén Santos: https://rubensantos.cl/
 - Makeup Colorive: https://makeupcolorive.cl/
 - Katy Alma de Luz: https://katyalmadeluz.cl/
-- KenpoChile: https://kenpochile.cl/
-- International Cornejo Kenpo Studio: https://kenpocornejo.cl/
+- Kenpo Chile: https://www.kenpochile.cl
 - AR Prevención: https://arprevencion.cl/
 - Bocasugart: https://bocasugart.cl/
 - Contabilidades Mel: https://contabilidadesmel.cl/
+- International Cornejo Kenpo Studio: https://kenpocornejo.cl/
+<!-- AUTO:llms · fin -->
 
 ## Contacto
 - WhatsApp: +56975233425
