@@ -132,7 +132,7 @@ section{position:relative}
   radial-gradient(620px 460px at 55% 100%,rgba(201,151,74,.14),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%)}
 .hero-grid{display:grid;gap:48px;align-items:center}
-@media (min-width:1200px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+@media (min-width:1200px){.hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
 .hero h1{font-size:clamp(2.5rem,7.4vw,4.6rem);margin-top:20px;line-height:1.02}
 .hero-sub{margin-top:24px;font-size:clamp(1.08rem,2.2vw,1.22rem);color:#c3cbda;max-width:580px}
 .hero-sub strong{color:var(--white);font-weight:500}
@@ -142,19 +142,20 @@ section{position:relative}
 .hero-meta svg{width:18px;height:18px;color:var(--white);opacity:.8}
 
 .stack{--shift:0px;display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:14px 0}
-.stack a{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;column-gap:0;position:relative;padding:22px 24px;border-radius:var(--r-lg);text-decoration:none;border:1px solid var(--line);background:rgba(18,24,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:translate .35s var(--ease),border-color .35s}
+.stack a{--x:0px;grid-column:1/-1;transform:translateX(var(--x));display:grid;grid-template-columns:subgrid;align-items:center;column-gap:0;position:relative;padding:22px 24px;border-radius:var(--r-lg);text-decoration:none;border:1px solid var(--line);background:rgba(18,24,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:translate .35s var(--ease),border-color .35s}
 .stack a::before{content:"";position:absolute;inset:0;opacity:.16;transition:opacity .35s;background:radial-gradient(380px 160px at 0% 0%,var(--c),transparent 70%);pointer-events:none}
 .stack a:hover,.stack a:focus-visible{translate:6px 0;border-color:var(--c)}
 .stack a.is-moving{z-index:1}
 .stack a:hover::before{opacity:.3}
-.stack .lg{font-size:1.6rem;justify-self:end}
-.stack .st-r{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;padding:0 14px 0 34px}
+.stack .lg{font-size:1.6rem;justify-self:end;transform:translateX(calc(var(--x) * -1))}
+.stack .st-r{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;padding:0 14px 0 28px}
 .stack .st-r span{font-size:.86rem;color:var(--muted);line-height:1.4}
 .stack .st-go{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);color:var(--white);flex:none}
 .stack .st-go svg{width:18px;height:18px}
 .stack .s-pro{--c:var(--pro)} .stack .s-go{--c:var(--go)} .stack .s-home{--c:var(--home)}
 .stack-note{margin-top:6px;text-align:right;font-size:.88rem;color:var(--muted)}
-/* Las 3 tarjetas con el mismo ancho y en la misma columna: el final de cada nombre cae sobre la misma línea vertical */
+/* Las 3 tarjetas con el mismo ancho, escalonadas por lugar (--x lo fija el script); el nombre compensa el escalón y queda sobre una misma línea vertical */
+@media (min-width:1200px){.stack{margin-right:36px}.stack a{padding-left:60px}}
 @media (max-width:480px){.stack a{padding:18px}.stack .lg{font-size:1.45rem}.stack .st-r{padding:0 0 0 12px}.stack .st-r span{display:none}}
 
 /* Valores */
@@ -1001,34 +1002,50 @@ const waUrl = (msg) => 'https://wa.me/' + WA_TELEFONO + '?text=' + encodeURIComp
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
   window.addEventListener('resize', function(){ if (innerWidth > 980) setMenu(false); });
 
-  // Hero: rotación continua de las tarjetas de empresas (cada una baja un lugar; la última pasa a la 1.ª)
+  // Hero: tarjetas escalonadas por lugar y rotación continua en curva
+  // (cada una baja un lugar; la última sube a la 1.ª). Los nombres quedan siempre sobre la misma línea vertical.
   (function(){
     var box = document.querySelector('.stack'); if (!box) return;
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-    var MOVER = 750, PAUSA = 2600, paused = false, visible = true, busy = false;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)'), ancho = matchMedia('(min-width:1200px)');
+    var ESCALON = 18, MOVER = 900, PAUSA = 2600, paused = false, visible = true, busy = false;
+    function xs(){ return ancho.matches ? [0, ESCALON, ESCALON * 2] : [0, 0, 0]; }
+    function ubicar(){ var X = xs(); box.querySelectorAll('a').forEach(function(c, i){ c.style.setProperty('--x', X[i] + 'px'); }); }
+    ubicar(); ancho.addEventListener('change', ubicar);
     box.addEventListener('mouseenter', function(){ paused = true; });
     box.addEventListener('mouseleave', function(){ paused = false; });
     box.addEventListener('focusin', function(){ paused = true; });
     box.addEventListener('focusout', function(){ paused = false; });
     if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(box);
     function paso(){
-      if (busy || paused || !visible || document.hidden || reduce.matches) return;
+      if (busy || paused || !visible || document.hidden || reduce.matches || !Element.prototype.animate) return;
       busy = true;
-      var cards = Array.prototype.slice.call(box.querySelectorAll('a'));
+      var X = xs(), cards = Array.prototype.slice.call(box.querySelectorAll('a')), n = cards.length;
       var antes = cards.map(function(c){ return c.getBoundingClientRect().top; });
-      box.insertBefore(cards[cards.length - 1], cards[0]);
+      box.insertBefore(cards[n - 1], cards[0]);
+      ubicar();
+      var anims = [];
       cards.forEach(function(c, i){
+        var j = (i + 1) % n, x0 = X[i], x1 = X[j];
         var dy = antes[i] - c.getBoundingClientRect().top;
-        c.style.transition = 'none';
-        c.style.transform = 'translateY(' + dy + 'px)';
-        if (i === cards.length - 1) c.classList.add('is-moving');
+        var sube = j < i;                                   // la de abajo vuelve arriba por fuera, en un arco más amplio
+        var xm = (x0 + x1) / 2 + (sube ? 56 : 14), ym = dy / 2;
+        var opt = { duration: MOVER, easing: 'cubic-bezier(.65,0,.35,1)' };
+        if (sube) c.classList.add('is-moving');
+        anims.push(c.animate([
+          { transform: 'translate(' + x0 + 'px,' + dy + 'px)' },
+          { transform: 'translate(' + xm + 'px,' + ym + 'px)', offset: .5 },
+          { transform: 'translate(' + x1 + 'px,0)' }
+        ], opt));
+        var lg = c.querySelector('.lg');                    // el nombre compensa el movimiento lateral: no sale de su línea
+        if (lg) anims.push(lg.animate([
+          { transform: 'translateX(' + (-x0) + 'px)' },
+          { transform: 'translateX(' + (-xm) + 'px)', offset: .5 },
+          { transform: 'translateX(' + (-x1) + 'px)' }
+        ], opt));
       });
-      box.offsetHeight; // aplica la posición inicial antes de animar
-      cards.forEach(function(c){
-        c.style.transition = 'transform ' + MOVER + 'ms cubic-bezier(.65,0,.35,1), translate .35s, border-color .35s';
-        c.style.transform = '';
+      Promise.all(anims.map(function(an){ return an.finished; })).catch(function(){}).then(function(){
+        cards.forEach(function(c){ c.classList.remove('is-moving'); }); busy = false;
       });
-      setTimeout(function(){ cards.forEach(function(c){ c.style.transition = ''; c.classList.remove('is-moving'); }); busy = false; }, MOVER + 30);
     }
     setInterval(paso, MOVER + PAUSA);
   })();
