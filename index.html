@@ -141,7 +141,7 @@ section{position:relative}
 .hero-meta span{display:inline-flex;align-items:center;gap:8px}
 .hero-meta svg{width:18px;height:18px;color:var(--white);opacity:.8}
 
-.stack{--shift:0px;display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:14px 0}
+.stack{--shift:0px;display:grid;grid-template-columns:max-content minmax(0,1fr) auto;grid-auto-rows:1fr;gap:14px 0}
 .stack a{--x:0px;grid-column:1/-1;transform:translateX(var(--x));display:grid;grid-template-columns:subgrid;align-items:center;column-gap:0;position:relative;padding:22px 24px;border-radius:var(--r-lg);text-decoration:none;border:1px solid var(--line);background:rgba(18,24,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:translate .35s var(--ease),border-color .35s}
 .stack a::before{content:"";position:absolute;inset:0;opacity:.16;transition:opacity .35s;background:radial-gradient(380px 160px at 0% 0%,var(--c),transparent 70%);pointer-events:none}
 .stack a:hover,.stack a:focus-visible{translate:6px 0;border-color:var(--c)}
@@ -156,6 +156,7 @@ section{position:relative}
 .stack-note{margin-top:6px;text-align:right;font-size:.88rem;color:var(--muted)}
 /* Las 3 tarjetas con el mismo ancho, escalonadas por lugar (--x lo fija el script); el nombre compensa el escalón y queda sobre una misma línea vertical */
 @media (min-width:1200px){.stack{margin-right:36px}.stack a{padding-left:60px}}
+@media (max-width:640px){.stack .st-r span{display:none}}
 @media (max-width:480px){.stack a{padding:18px}.stack .lg{font-size:1.45rem}.stack .st-r{padding:0 0 0 12px}.stack .st-r span{display:none}}
 
 /* Valores */
@@ -522,7 +523,7 @@ body.no-scroll{overflow:hidden}
       <div class="stack">
         <a class="s-pro" href="#gestixpro" aria-label="GestixPro, Agencia Digital: ver más">
           <span class="lg pro"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span>
-          <span class="st-r"><span>Webs, software, marketing y fondos del Estado</span></span>
+          <span class="st-r"><span>Webs, software, marketing y fondos</span></span>
           <span class="st-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </a>
         <a class="s-go" href="#gestixgo" aria-label="GestixGo, Transporte de Pasajeros: ver más">
