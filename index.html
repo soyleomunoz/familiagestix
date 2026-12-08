@@ -142,9 +142,10 @@ section{position:relative}
 .hero-meta svg{width:18px;height:18px;color:var(--white);opacity:.8}
 
 .stack{--shift:0px;display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:14px 0}
-.stack a{--x:0px;grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;column-gap:0;position:relative;padding:22px 24px;border-radius:var(--r-lg);text-decoration:none;border:1px solid var(--line);background:rgba(18,24,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transform:translateX(var(--x));transition:transform .35s var(--ease),border-color .35s}
+.stack a{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;column-gap:0;position:relative;padding:22px 24px;border-radius:var(--r-lg);text-decoration:none;border:1px solid var(--line);background:rgba(18,24,38,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden;transition:translate .35s var(--ease),border-color .35s}
 .stack a::before{content:"";position:absolute;inset:0;opacity:.16;transition:opacity .35s;background:radial-gradient(380px 160px at 0% 0%,var(--c),transparent 70%);pointer-events:none}
-.stack a:hover{transform:translateX(calc(var(--x) + 6px));border-color:var(--c)}
+.stack a:hover,.stack a:focus-visible{translate:6px 0;border-color:var(--c)}
+.stack a.is-moving{z-index:1}
 .stack a:hover::before{opacity:.3}
 .stack .lg{font-size:1.6rem;justify-self:end}
 .stack .st-r{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;padding:0 14px 0 34px}
@@ -153,8 +154,7 @@ section{position:relative}
 .stack .st-go svg{width:18px;height:18px}
 .stack .s-pro{--c:var(--pro)} .stack .s-go{--c:var(--go)} .stack .s-home{--c:var(--home)}
 .stack-note{margin-top:6px;text-align:right;font-size:.88rem;color:var(--muted)}
-/* Mismo ancho para las 3 tarjetas: el escalonado se hace con desplazamiento, sin achicarlas */
-@media (min-width:1200px){.stack{margin-right:40px}.stack a:nth-child(2){--x:20px}.stack a:nth-child(3){--x:40px}.stack-note{margin-right:0}}
+/* Las 3 tarjetas con el mismo ancho y en la misma columna: el final de cada nombre cae sobre la misma línea vertical */
 @media (max-width:480px){.stack a{padding:18px}.stack .lg{font-size:1.45rem}.stack .st-r{padding:0 0 0 12px}.stack .st-r span{display:none}}
 
 /* Valores */
@@ -1000,6 +1000,38 @@ const waUrl = (msg) => 'https://wa.me/' + WA_TELEFONO + '?text=' + encodeURIComp
   menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
   window.addEventListener('resize', function(){ if (innerWidth > 980) setMenu(false); });
+
+  // Hero: rotación continua de las tarjetas de empresas (cada una baja un lugar; la última pasa a la 1.ª)
+  (function(){
+    var box = document.querySelector('.stack'); if (!box) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    var MOVER = 750, PAUSA = 2600, paused = false, visible = true, busy = false;
+    box.addEventListener('mouseenter', function(){ paused = true; });
+    box.addEventListener('mouseleave', function(){ paused = false; });
+    box.addEventListener('focusin', function(){ paused = true; });
+    box.addEventListener('focusout', function(){ paused = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(box);
+    function paso(){
+      if (busy || paused || !visible || document.hidden || reduce.matches) return;
+      busy = true;
+      var cards = Array.prototype.slice.call(box.querySelectorAll('a'));
+      var antes = cards.map(function(c){ return c.getBoundingClientRect().top; });
+      box.insertBefore(cards[cards.length - 1], cards[0]);
+      cards.forEach(function(c, i){
+        var dy = antes[i] - c.getBoundingClientRect().top;
+        c.style.transition = 'none';
+        c.style.transform = 'translateY(' + dy + 'px)';
+        if (i === cards.length - 1) c.classList.add('is-moving');
+      });
+      box.offsetHeight; // aplica la posición inicial antes de animar
+      cards.forEach(function(c){
+        c.style.transition = 'transform ' + MOVER + 'ms cubic-bezier(.65,0,.35,1), translate .35s, border-color .35s';
+        c.style.transform = '';
+      });
+      setTimeout(function(){ cards.forEach(function(c){ c.style.transition = ''; c.classList.remove('is-moving'); }); busy = false; }, MOVER + 30);
+    }
+    setInterval(paso, MOVER + PAUSA);
+  })();
 
   // Animaciones de entrada
   var rv = document.querySelectorAll('.rv');
