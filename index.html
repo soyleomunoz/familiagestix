@@ -238,10 +238,11 @@ section{position:relative}
 .founder-txt h2{font-size:clamp(2rem,5vw,3rem);margin-top:14px}
 .founder-txt p{margin-top:18px;color:#c3cbda}
 .founder-txt p strong{color:var(--white);font-weight:500}
-.roles{display:grid;gap:10px;margin-top:28px}
-.roles div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.roles .lg{font-size:1.15rem}
-.roles span{font-size:.9rem;color:var(--muted)}
+.roles{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 0;margin-top:28px}
+.roles div{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;padding:14px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.roles .lg{font-size:1.15rem;justify-self:end}
+.roles div > span:last-child{font-size:.9rem;color:var(--muted);text-align:right;padding-left:24px}
+@media (max-width:520px){.roles div > span:last-child{text-align:left;padding-left:18px}}
 .founder-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .founder-links .btn{min-height:48px;padding:0 20px}
 
@@ -677,9 +678,9 @@ body.no-scroll{overflow:hidden}
       <p>Así nacieron <strong>GestixGo</strong>, para hacer del transporte de pasajeros un servicio puntual y bien coordinado, y <strong>GestixHome</strong>, para que comprar o vender una propiedad sea más claro y transparente. Hoy las tres forman la familia Gestix.</p>
       <p>No hablas con un call center ni con un ejecutivo distinto cada semana: <strong>hablas conmigo</strong>. Diseño, programo, coordino y respondo los mensajes de las tres empresas.</p>
       <div class="roles" aria-label="Rol de Leonardo en cada empresa">
-        <div><span class="lg pro"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span>Fundador · diseña y programa cada proyecto</span></div>
-        <div><span class="lg go"><span>Gestix<b>Go</b></span><small>Transporte de Pasajeros</small></span><span>Fundador · coordina viajes y conductores</span></div>
-        <div><span class="lg home"><span>Gestix<b>Home</b></span><small>Venta de Propiedades</small></span><span>Fundador · presenta y vende cada propiedad</span></div>
+        <div><span class="lg pro"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span>Diseña y programa cada proyecto</span></div>
+        <div><span class="lg go"><span>Gestix<b>Go</b></span><small>Transporte de Pasajeros</small></span><span>Coordina viajes y conductores</span></div>
+        <div><span class="lg home"><span>Gestix<b>Home</b></span><small>Venta de Propiedades</small></span><span>Presenta y vende cada propiedad</span></div>
       </div>
       <div class="founder-links">
         <a class="btn btn-light" href="https://www.instagram.com/soyleomunoz/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Sígueme en @soyleomunoz</a>
