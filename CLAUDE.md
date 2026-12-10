@@ -23,4 +23,4 @@ como estaba. Prueba local: `python3 tools/sync_proyectos.py --local DIR` (DIR co
 
 - Nombres de las empresas: el final de GestixPro / GestixGo / GestixHome se alinea sobre una misma línea vertical en cada grupo
   de tarjetas (hero, fundador, contacto), usando columnas compartidas (subgrid) y el logo con `justify-self:end`.
-- Franja "Familia Gestix" del footer: mismo código que en las 3 webs (ver CLAUDE.md de gestixpro); aquí ninguna tarjeta es `is-here`.
+- Esta web NO lleva la franja "Familia Gestix" del footer (sería redundante: toda la página presenta a la familia). La franja vive solo en gestixpro, gestixgo y gestixhome.
