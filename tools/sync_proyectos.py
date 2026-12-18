@@ -23,7 +23,7 @@ import argparse, datetime, html, io, json, os, re, sys, urllib.request, urllib.p
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = {
     "pro":  "https://gestixpro.cl/",
-    "go":   "https://soyleomunoz.github.io/gestixgo/",
+    "go":   "https://www.gestixgo.cl/",
     "home": "https://soyleomunoz.github.io/gestixhome/",
 }
 CARPETA_IMG = "img/proyectos"
