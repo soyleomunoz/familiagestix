@@ -24,7 +24,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = {
     "pro":  "https://gestixpro.cl/",
     "go":   "https://www.gestixgo.cl/",
-    "home": "https://soyleomunoz.github.io/gestixhome/",
+    "home": "https://www.gestixhome.cl/",
 }
 CARPETA_IMG = "img/proyectos"
 ANCHO_IMG = 900

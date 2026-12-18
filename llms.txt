@@ -5,7 +5,7 @@
 ## Empresas
 - [GestixPro · Agencia Digital](https://gestixpro.cl/): sitios web, software a medida, marketing y publicidad digital, producción audiovisual, marca personal, conexión con clientes y asesoría en fondos CORFO, SERCOTEC y FOSIS para emprendedores y pymes de Chile.
 - [GestixGo · Transporte de Pasajeros](https://www.gestixgo.cl/): turismo, transporte de pasajeros, transporte de personal, encomiendas y viajes especiales desde Santiago, dentro y fuera de Chile (por ejemplo, Mendoza). Coordina sus servicios con un software de gestión propio hecho por GestixPro. Cliente principal: camping El Edén (Isla de Maipo).
-- [GestixHome · Venta de Propiedades](https://soyleomunoz.github.io/gestixhome/): venta de propiedades en Santiago y alrededores, con recorrido 360°, tour virtual y plano cuando está disponible; publicación en portales inmobiliarios. Propiedad publicada: casa en San Antonio Centro, $90.000.000.
+- [GestixHome · Venta de Propiedades](https://www.gestixhome.cl/): venta de propiedades en Santiago y alrededores, con recorrido 360°, tour virtual y plano cuando está disponible; publicación en portales inmobiliarios. Propiedad publicada: casa en San Antonio Centro, $90.000.000.
 
 ## Fundador
 - Leonardo Muñoz, fundador de las tres empresas. Instagram: https://www.instagram.com/soyleomunoz/
