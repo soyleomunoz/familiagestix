@@ -12,6 +12,7 @@
 
 ## Clientes de GestixPro (sitios web)
 <!-- AUTO:llms · inicio -->
+- Camping El Edén: https://campingeleden.cl/
 - Rubén Santos: https://rubensantos.cl/
 - Makeup Colorive: https://makeupcolorive.cl/
 - Katy Alma de Luz: https://katyalmadeluz.cl/
